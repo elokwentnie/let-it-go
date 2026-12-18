@@ -78,6 +78,7 @@
           <textarea id="note" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" writingsuggestions="false" placeholder="Type here..."></textarea>
         </div>
         <div class="actions">
+          <button type="button" class="btn btn-addhome" id="retro-add-home" data-action="install" hidden><span data-icon="install"></span><span class="addhome-label">Add to Home Screen</span></button>
           <button type="button" class="btn btn-burn" id="burn-btn" disabled><span data-icon="flame"></span>Burn it</button>
         </div>
       </div>
@@ -160,7 +161,7 @@
       <li class="sep" role="separator"></li>
       <li><button type="button" data-action="sound"><span id="start-sound-icon" data-icon="speakerOff"></span><span id="start-sound-label">Sound: Off</span></button></li>
       <li><button type="button" data-action="modern"><span data-icon="modern"></span>Switch to the modern look</button></li>
-      <li id="start-install-item" hidden><button type="button" data-action="install"><span data-icon="install"></span>Install Let It Go</button></li>
+      <li id="start-install-item" hidden><button type="button" data-action="install"><span data-icon="install"></span><span class="addhome-label">Add to Home Screen</span></button></li>
     </ul>
   </div>
 
@@ -244,18 +245,22 @@
       <p class="m-hint" id="m-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> also burns it</p>
     </div>
     <p class="m-privacy" id="m-privacy">This stays on your device. Nothing is saved or sent.</p>
+    <button type="button" class="m-add-home" id="m-add-home" hidden>Add to Home Screen</button>
   </main>
   <div class="m-about" id="modern-about-slot"></div>
   <footer class="m-footer">
     <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Need to talk to someone? Find a helpline near you &rarr;</a>
     <span class="m-footer-links">
-      <button type="button" class="m-link" id="m-install" hidden>Install app</button>
       <button type="button" class="m-link" data-era="retro">Back to 2003</button>
       <a href="https://github.com/elokwentnie/let-it-go" target="_blank" rel="noopener noreferrer">View the code</a>
     </span>
-    <p class="m-install-help" id="m-install-help" role="status" hidden></p>
     <p class="m-credit">Made by <a href="https://github.com/elokwentnie" target="_blank" rel="noopener noreferrer">elokwentnie</a>. Free and open source.</p>
   </footer>
+  <dialog class="m-sheet" id="m-sheet" aria-labelledby="m-sheet-title">
+    <h2 class="m-sheet-title" id="m-sheet-title"></h2>
+    <div class="m-sheet-body" id="m-sheet-steps"></div>
+    <button type="button" class="m-sheet-close" id="m-sheet-close">Got it</button>
+  </dialog>
 </div>
 <!-- MODERN-END -->
 

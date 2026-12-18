@@ -7,3 +7,6 @@
 
 # Local editor/preview settings
 .claude/
+
+# Launch materials (videos, images): kept on this computer, not part of the site
+launch-kit/

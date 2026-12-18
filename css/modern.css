@@ -440,10 +440,100 @@ html[data-era="modern"] body { background: #f6f1e9; overflow-x: hidden; }
   font-size: 0.8125rem;
 }
 .modern .m-credit a { min-height: 0; }
-.modern .m-install-help {
-  flex-basis: 100%;
-  margin: 4px 0 8px;
+/* ---------- Add to Home Screen: button and steps sheet ---------- */
+
+.modern .m-add-home {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--m-hover);
   color: var(--m-ink);
+  font: 500 0.9375rem/1 var(--m-sans);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.modern .m-add-home:hover { background: var(--m-line); }
+
+.modern .m-sheet {
+  width: min(420px, calc(100vw - 24px));
+  margin: auto;
+  padding: 24px 22px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+}
+.modern .m-sheet::backdrop { background: rgba(20, 14, 10, 0.45); }
+.modern .m-sheet-title {
+  margin: 0 0 16px;
+  font: 400 1.5rem/1.2 var(--m-serif);
+}
+.modern .m-sheet-body { margin: 0 0 20px; }
+.modern .m-steps-heading {
+  margin: 0 0 10px;
+  color: var(--m-ink);
+  font: 600 0.9375rem/1.3 var(--m-sans);
+}
+.modern .m-steps-heading:not(:first-child) {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--m-line);
+}
+.modern .m-sheet-note { margin: 16px 0 0; color: var(--m-muted); font-size: 0.9375rem; }
+.modern .m-sheet { max-height: calc(100dvh - 24px); overflow-y: auto; }
+.modern .m-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.modern .m-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: var(--m-soft);
+  line-height: 1.5;
+}
+.modern .m-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--m-hover);
+  color: var(--m-ink);
+  font: 600 0.875rem/1 var(--m-sans);
+}
+.modern .m-step-icon {
+  display: inline-flex;
+  margin: 0 2px;
+  vertical-align: -4px;
+  color: var(--m-accent-text);
+}
+.modern .m-sheet-close {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--m-ember-a), var(--m-ember-b));
+  color: var(--m-ember-fg);
+  font: 600 1rem/1 var(--m-sans);
+  cursor: pointer;
+}
+/* On phones the sheet sits at the bottom, near Safari's own buttons. */
+@media (max-width: 480px) {
+  .modern .m-sheet { margin: auto auto calc(12px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Phones ---------- */

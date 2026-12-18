@@ -196,6 +196,11 @@ html[data-era="retro"] body {
 .retro .burn-canvas { image-rendering: pixelated; }
 
 .retro .actions { display: flex; justify-content: flex-end; gap: 6px; }
+.retro .btn-addhome { margin-right: auto; }
+/* With a mouse, "Add to Home Screen" lives in the Start menu only. */
+@media (hover: hover) and (pointer: fine) {
+  .retro .btn-addhome { display: none; }
+}
 
 /* ---------- Buttons ---------- */
 
@@ -308,6 +313,7 @@ html[data-era="retro"] body {
 .retro .window-talk .dialog-body { padding: 6px 4px 4px; }
 .retro .big-icon svg { width: 32px; height: 32px; }
 .retro .dialog-text p { margin: 0 0 6px; }
+.retro #msg-sub { white-space: pre-line; } /* numbered steps, one per line */
 .retro .dialog-text .small { font-size: 11px; color: #333; }
 .retro .gone-text { font-size: 14px; font-weight: bold; }
 .retro .dialog-buttons { display: flex; justify-content: center; gap: 8px; padding: 6px 0 10px; }

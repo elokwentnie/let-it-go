@@ -17,3 +17,8 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; connect-src 'self'
   Cache-Control: no-cache
+
+# The sitemap is a plain list of addresses for search engines (no scripts, no input).
+# Without the page's strict rule, browsers can show it as a readable tree instead of a blank page.
+/sitemap.xml
+  ! Content-Security-Policy

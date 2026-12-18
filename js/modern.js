@@ -14,6 +14,10 @@ import { onInstallChange, install } from './install.js';
 const ICON_SOUND_ON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>`;
 const ICON_SOUND_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
 
+// What Safari's buttons look like, shown in the "Add to Home Screen" steps.
+const ICON_SHARE = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V3"/><path d="M8.5 6.5 12 3l3.5 3.5"/></svg>`;
+const ICON_ADD = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+
 const GONE_HOLD = 2000; // ms "It's gone." stays visible
 const FADE = 700;       // ms for fades (keep in step with modern.css)
 
@@ -169,20 +173,69 @@ export function initModern({ sound, about, switchTo }) {
     });
   });
 
-  // ---------- Install (add to home screen / apps / dock) ----------
-  const installBtn = document.getElementById('m-install');
-  const installHelp = document.getElementById('m-install-help');
-  onInstallChange(({ available }) => { installBtn.hidden = !available; });
-  installBtn.addEventListener('click', async () => {
+  // ---------- Add to Home Screen ----------
+  // One tap where the browser allows it; otherwise a small sheet with illustrated steps
+  // (on iPhone only the person can add a site to the home screen, from Safari's Share menu).
+  const addBtn = document.getElementById('m-add-home');
+  const sheet = document.getElementById('m-sheet');
+  const sheetTitle = document.getElementById('m-sheet-title');
+  const sheetSteps = document.getElementById('m-sheet-steps');
+
+  onInstallChange(({ available, label }) => {
+    addBtn.hidden = !available;
+    addBtn.textContent = label;
+  });
+
+  addBtn.addEventListener('click', async () => {
     const r = await install();
-    if (r.result === 'instructions') {
-      installHelp.textContent = `${r.title} ${r.steps}`;
-      installHelp.hidden = false;
-    } else if (r.result === 'accepted') {
-      installHelp.textContent = 'Installed. You can open Let It Go from your home screen or apps, even without internet.';
-      installHelp.hidden = false;
+    if (r.result === 'instructions') openSheet(r.title, r.sections, r.note);
+    else if (r.result === 'accepted') {
+      openSheet('Added', [], 'You can now open Let It Go from your home screen or apps, even without internet.');
     }
   });
+
+  function openSheet(title, sections, note) {
+    sheetTitle.textContent = title;
+    sheetSteps.replaceChildren();
+    for (const sec of sections) {
+      const h = document.createElement('h3');
+      h.className = 'm-steps-heading';
+      h.textContent = sec.heading;
+      const ol = document.createElement('ol');
+      ol.className = 'm-steps';
+      for (const step of sec.steps) ol.append(stepItem(step));
+      sheetSteps.append(h, ol);
+    }
+    if (note) {
+      const p = document.createElement('p');
+      p.className = 'm-sheet-note';
+      p.textContent = note;
+      sheetSteps.append(p);
+    }
+    sheet.showModal();
+  }
+
+  function stepItem(step) {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    // {share} / {add} become small pictures of Safari's buttons, right where they're named.
+    for (const part of step.split(/(\{share\}|\{add\})/)) {
+      if (part === '{share}' || part === '{add}') {
+        const icon = document.createElement('span');
+        icon.className = 'm-step-icon';
+        icon.innerHTML = part === '{share}' ? ICON_SHARE : ICON_ADD;
+        span.append(icon);
+      } else {
+        span.append(part);
+      }
+    }
+    li.append(span);
+    return li;
+  }
+
+  document.getElementById('m-sheet-close').addEventListener('click', () => sheet.close());
+  // A tap outside the sheet closes it too.
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 
   // ---------- Leaving the page ----------
   window.addEventListener('pagehide', () => {

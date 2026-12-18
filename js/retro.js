@@ -2,7 +2,7 @@
 
 import { renderIcons, setIcon } from './icons.js';
 import { burn } from './retro-burn.js';
-import { onInstallChange, install } from './install.js';
+import { onInstallChange, install, stepText } from './install.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -255,20 +255,38 @@ export function initRetro({ sound, about, switchTo }) {
     install: () => installApp(),
   };
 
-  /* ---------- Install (add to home screen / apps / dock) ---------- */
+  /* ---------- Add to Home Screen (or install on computers) ---------- */
+  // A button next to "Burn it" on touch screens, and an item in the Start menu.
+  // One tap where the browser allows it; otherwise numbered steps in a dialog.
 
   const installItem = $('#start-install-item');
-  onInstallChange(({ available }) => { installItem.hidden = !available; });
+  const addHomeBtn = $('#retro-add-home');
+  onInstallChange(({ available, label }) => {
+    installItem.hidden = !available;
+    addHomeBtn.hidden = !available;
+    for (const el of $$('.addhome-label', root)) el.textContent = label;
+  });
 
   async function installApp() {
     const r = await install();
     if (r.result === 'instructions') {
-      showMsg({ title: 'Install Let It Go', icon: 'install', text: r.title, sub: r.steps });
+      showMsg({
+        title: 'Add to Home Screen',
+        icon: 'install',
+        text: r.title,
+        sub: [
+          ...r.sections.map((sec) => [
+            `${sec.heading}:`,
+            ...sec.steps.map((s, i) => `${i + 1}. ${stepText(s)}`),
+          ].join('\n')),
+          r.note,
+        ].join('\n\n'),
+      });
     } else if (r.result === 'accepted') {
       showMsg({
-        title: 'Install Let It Go',
+        title: 'Add to Home Screen',
         icon: 'info',
-        text: 'Let It Go is installed.',
+        text: 'Let It Go is added.',
         sub: 'You can open it from your home screen or apps, even without internet.',
       });
     }
