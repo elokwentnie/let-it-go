@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://let-it-go.pages.dev/sitemap.xml
+Sitemap: https://let-it-go-btx.pages.dev/sitemap.xml
