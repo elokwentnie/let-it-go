@@ -1,0 +1,473 @@
+/* Modern design ("now"): calm, minimal, follows the device's light/dark setting.
+   Everything is scoped to #modern / .modern (or html[data-era="modern"]) so nothing
+   leaks into the 2003 design. System fonts only: nothing is downloaded. */
+
+/* ---------- Colours ---------- */
+
+.modern {
+  --m-bg: #f6f1e9;            /* warm off-white */
+  --m-ink: #2a2420;           /* the words */
+  --m-soft: #4a423c;          /* body copy */
+  --m-muted: #675d54;         /* small print, placeholder (5.7:1) */
+  --m-line: rgba(42, 36, 32, 0.12);
+  --m-line-strong: rgba(42, 36, 32, 0.3);
+  --m-ring: #8a7c70;          /* focus ring around the writing area (3.6:1) */
+  --m-accent-text: #a6431b;   /* links, focus outlines (5.4:1) */
+  --m-btn-bg: #2a2420;
+  --m-btn-fg: #f6f1e9;
+  --m-accent-bg: #a6431b;
+  --m-accent-fg: #ffffff;
+  --m-glow: rgba(166, 67, 27, 0.35);
+  --m-hover: rgba(42, 36, 32, 0.07);
+  --m-select: rgba(230, 140, 70, 0.28);
+  --m-surface: rgba(255, 255, 255, 0.5);       /* the soft writing surface */
+  --m-hearth: rgba(244, 140, 80, 0.42);        /* ember glow rising from the bottom */
+  --m-hearth-2: rgba(250, 196, 130, 0.38);
+  --m-ember-a: #c8561f;                        /* Burn it button, top */
+  --m-ember-b: #9c3510;                        /* Burn it button, bottom (white text 5.6:1+) */
+  --m-ember-fg: #ffffff;
+  --m-ember-glow: rgba(200, 80, 30, 0.5);
+
+  --m-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* No ui-serif on purpose: the burn redraws the text on a canvas, and canvas fonts must
+     resolve to the very same typeface as the text box. */
+  --m-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .modern {
+    --m-bg: #12100e;          /* near-black, warm */
+    --m-ink: #ede6dd;
+    --m-soft: #c9c0b6;
+    --m-muted: #a69c91;       /* 7:1 */
+    --m-line: rgba(237, 230, 221, 0.12);
+    --m-line-strong: rgba(237, 230, 221, 0.3);
+    --m-ring: #6f665d;        /* 3.4:1 */
+    --m-accent-text: #f0965a; /* 8.3:1 */
+    --m-btn-bg: #ede6dd;
+    --m-btn-fg: #12100e;
+    --m-accent-bg: #f0965a;
+    --m-accent-fg: #1a100a;
+    --m-glow: rgba(240, 140, 70, 0.5);
+    --m-hover: rgba(237, 230, 221, 0.08);
+    --m-select: rgba(240, 150, 90, 0.3);
+    --m-surface: rgba(255, 236, 220, 0.035);
+    --m-hearth: rgba(255, 110, 40, 0.26);
+    --m-hearth-2: rgba(255, 170, 90, 0.10);
+    --m-ember-a: #f6a066;
+    --m-ember-b: #e26a31;
+    --m-ember-fg: #1a0e07;                     /* dark text on ember (7:1+) */
+    --m-ember-glow: rgba(245, 130, 60, 0.55);
+  }
+}
+
+/* ---------- Page ---------- */
+
+html[data-era="modern"] { color-scheme: light dark; background: #f6f1e9; }
+html[data-era="modern"] body { background: #f6f1e9; overflow-x: hidden; }
+@media (prefers-color-scheme: dark) {
+  html[data-era="modern"],
+  html[data-era="modern"] body { background: #12100e; }
+}
+
+.modern {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font: 400 1rem/1.5 var(--m-sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;            /* rising ash may drift past the sides */
+  position: relative;
+  isolation: isolate;          /* keeps the glow layer below behind the content */
+  animation: m-in 0.6s ease backwards;
+  transition: opacity 0.22s ease;
+}
+.modern.is-leaving { opacity: 0; }
+
+/* A warm glow rising from the bottom of the screen, like a fire just out of view.
+   It stays put while the page scrolls and slowly "breathes". */
+.modern::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(75% 48% at 50% 108%, var(--m-hearth), transparent 70%),
+    radial-gradient(45% 30% at 50% 102%, var(--m-hearth-2), transparent 72%);
+  animation: m-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-breathe { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(12px); } }
+
+.modern ::selection { background: var(--m-select); }
+
+.modern :focus-visible {
+  outline: 2px solid var(--m-accent-text);
+  outline-offset: 3px;
+}
+
+/* ---------- Top bar: wordmark, sound, design toggle ---------- */
+
+.modern .m-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 12px 0 20px;
+}
+
+.modern .m-wordmark {
+  margin: 0;
+  font-family: var(--m-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--m-ink);
+}
+
+.modern .m-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.modern .m-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--m-muted);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.modern .m-icon-btn:hover { background: var(--m-hover); color: var(--m-ink); }
+.modern .m-icon-btn[aria-pressed="true"] { color: var(--m-ink); }
+
+.modern .m-era {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--m-line-strong);
+  border-radius: 999px;
+}
+.modern .m-era button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--m-muted);
+  font: 500 0.8125rem/1 var(--m-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.modern .m-era button:hover { color: var(--m-ink); }
+.modern .m-era button[aria-pressed="true"] {
+  background: var(--m-ink);
+  color: var(--m-bg);
+  cursor: default;
+}
+.modern .m-era button:focus-visible { outline-offset: 2px; }
+
+/* ---------- Writing area ---------- */
+
+.modern .m-stage {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 46rem;
+  /* Fill the first screen under the top bar. svh: steady while phone toolbars come and go. */
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px - env(safe-area-inset-top));
+  margin: 0 auto;
+  padding: 8px 20px 28px;
+}
+
+.modern .m-intro {
+  padding: clamp(4px, 3vh, 36px) 0 clamp(16px, 3vh, 28px);
+  text-align: center;
+  animation: m-rise 0.9s ease backwards;
+}
+.modern .m-title {
+  display: block;
+  color: var(--m-ink);
+  font: 400 clamp(1.9rem, 1.3rem + 2.6vw, 3rem)/1.15 var(--m-serif);
+  letter-spacing: -0.015em;
+}
+.modern .m-sub {
+  margin: 10px 0 0;
+  color: var(--m-muted);
+  font-size: 1rem;
+}
+
+.modern .m-paper {
+  position: relative;          /* the burn canvas and "It's gone." sit on top of the text box */
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 14rem;
+  border-radius: 22px;
+  background: var(--m-surface);
+  box-shadow: inset 0 0 0 1px var(--m-line);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  animation: m-rise 0.9s 0.08s ease backwards;
+}
+.modern .m-paper:focus-within {
+  box-shadow: inset 0 0 0 1px var(--m-line-strong), 0 22px 60px -34px var(--m-ember-glow);
+}
+
+.modern .m-paper textarea {
+  flex: 1 1 auto;
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  margin: 0;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: inherit;
+  outline: none;               /* focus is shown by the ring on .m-paper */
+  background: transparent;
+  color: var(--m-ink);
+  caret-color: var(--m-accent-text);
+  /* 20px minimum: phones don't zoom in on text boxes of 16px or more. No letter-spacing:
+     the burn redraws this text on a canvas and must match it exactly. */
+  font: 400 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.65 var(--m-serif);
+  resize: none;
+  -webkit-appearance: none;
+  appearance: none;
+  overflow-wrap: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--m-line-strong) transparent;
+}
+.modern .m-paper textarea::placeholder {
+  color: var(--m-muted);
+  font-style: italic;
+  opacity: 1;
+}
+.modern .m-paper.is-burning textarea::placeholder { color: transparent; }
+
+.modern .burn-canvas { z-index: 2; }
+
+.modern .m-gone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+  color: var(--m-ink);
+  font: italic 400 clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem)/1.2 var(--m-serif);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.modern .m-gone.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Burn button ---------- */
+
+.modern .m-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 24px;
+  animation: m-rise 0.9s 0.16s ease backwards;
+}
+
+/* The button "lights up" in ember colours once there is something to burn. */
+.modern .m-burn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 11rem;
+  min-height: 54px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--m-ember-a), var(--m-ember-b));
+  color: var(--m-ember-fg);
+  box-shadow: 0 14px 34px -14px var(--m-ember-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font: 600 1.0625rem/1 var(--m-sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.15s, filter 0.3s, color 0.3s;
+}
+.modern .m-burn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 18px 42px -12px var(--m-ember-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+.modern .m-burn:active:not(:disabled) { transform: scale(0.98); }
+.modern .m-burn:disabled {
+  background: transparent;
+  color: var(--m-muted);
+  box-shadow: inset 0 0 0 1px var(--m-line-strong);
+  cursor: default;
+}
+
+/* Keyboard shortcut hint: only where there is likely a keyboard. */
+.modern .m-hint {
+  display: none;
+  margin: 0;
+  color: var(--m-muted);
+  font-size: 0.8125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .modern .m-hint { display: block; }
+}
+.modern kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--m-line-strong);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.modern .m-privacy {
+  margin: 14px 0 0;
+  color: var(--m-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- Why / FAQ (the shared #about article lands in #modern-about-slot) ---------- */
+
+.modern .m-about { padding: 64px 20px 48px; }
+
+.modern .about {
+  max-width: 65ch;
+  margin: 0 auto;
+  color: var(--m-soft);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.modern .about h1,
+.modern .about h2 {
+  color: var(--m-ink);
+  font-family: var(--m-serif);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.modern .about h1 {
+  margin: 0 0 0.4em;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  letter-spacing: -0.01em;
+}
+.modern .about h2 {
+  margin: 2.2em 0 0.5em;
+  font-size: 1.375rem;
+}
+.modern .about h3 {
+  margin: 1.8em 0 0.3em;
+  color: var(--m-ink);
+  font: 600 1rem/1.4 var(--m-sans);
+}
+.modern .about p { margin: 0 0 1em; }
+.modern .about .about-lead {
+  color: var(--m-ink);
+  font-family: var(--m-serif);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+.modern .about a {
+  color: var(--m-accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.modern .about a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Footer ---------- */
+
+.modern .m-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--m-line);
+  color: var(--m-muted);
+  font-size: 0.875rem;
+}
+.modern .m-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.modern .m-footer a,
+.modern .m-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--m-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--m-line-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.modern .m-footer a:hover,
+.modern .m-link:hover { color: var(--m-ink); text-decoration-color: currentColor; }
+.modern .m-credit {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  color: var(--m-muted);
+  font-size: 0.8125rem;
+}
+.modern .m-credit a { min-height: 0; }
+.modern .m-install-help {
+  flex-basis: 100%;
+  margin: 4px 0 8px;
+  color: var(--m-ink);
+}
+
+/* ---------- Phones ---------- */
+
+@media (pointer: coarse) {
+  .modern .m-era { padding: 0; }
+  .modern .m-era button { min-height: 44px; padding: 0 14px; }
+}
+
+@media (max-width: 480px) {
+  .modern .m-top { padding-left: 16px; padding-right: 8px; }
+  .modern .m-stage { padding-left: 12px; padding-right: 12px; }
+  .modern .m-paper textarea { padding: 16px 14px; }
+  .modern .m-footer { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Reduced motion: no slide or scale; gentle fades only ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .modern { animation: none; }
+  .modern::before,
+  .modern .m-intro,
+  .modern .m-paper,
+  .modern .m-actions { animation: none; }
+  .modern .m-gone { transform: none; }
+  .modern .m-burn:active:not(:disabled) { transform: none; }
+}

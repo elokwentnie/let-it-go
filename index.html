@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-era="retro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Let It Go: write it down, then burn it</title>
+  <meta name="description" content="Write down what's weighing on you, then watch it burn. Nothing is saved, nothing is sent. Your words never leave your device.">
+  <meta name="theme-color" content="#008080">
+  <link rel="canonical" href="https://let-it-go.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Let It Go">
+  <meta property="og:title" content="Let It Go: write it down, then burn it">
+  <meta property="og:description" content="Write down what's weighing on you, then watch it burn. Nothing is saved, nothing is sent. Your words never leave your device.">
+  <meta property="og:url" content="https://let-it-go.pages.dev/">
+  <meta property="og:image" content="https://let-it-go.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An old-style computer window called Let It Go.exe with a pixel-art flame and the words: Write it down. Burn it. Nothing is saved.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Let It Go: write it down, then burn it">
+  <meta name="twitter:description" content="Write down what's weighing on you, then watch it burn. Nothing is saved, nothing is sent.">
+  <meta name="twitter:image" content="https://let-it-go.pages.dev/og-image.png">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Let It Go">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Let It Go",
+    "url": "https://let-it-go.pages.dev/",
+    "description": "Write down what's weighing on you, then watch it burn. Nothing is saved, nothing is sent. Your words never leave your device.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="/js/era-init.js"></script>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/retro.css">
+  <link rel="stylesheet" href="/css/modern.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+
+<!-- ===================== RETRO (2003) ===================== -->
+<div id="retro" class="retro">
+  <div class="desktop" id="desktop">
+    <ul class="icons" aria-label="Desktop">
+      <li><button class="icon" type="button" data-open="main"><span class="icon-img" data-icon="flame"></span><span class="icon-label">Let It Go.exe</span></button></li>
+      <li><button class="icon" type="button" data-action="bin"><span class="icon-img" data-icon="bin"></span><span class="icon-label">Ash Bin</span></button></li>
+      <li><button class="icon" type="button" data-open="readme"><span class="icon-img" data-icon="txt"></span><span class="icon-label">ReadMe.txt</span></button></li>
+      <li><button class="icon" type="button" data-open="credits"><span class="icon-img" data-icon="txt"></span><span class="icon-label">About.txt</span></button></li>
+      <li><button class="icon" type="button" data-open="talk"><span class="icon-img" data-icon="talk"></span><span class="icon-label">Need to talk?</span></button></li>
+      <li><button class="icon" type="button" data-action="modern"><span class="icon-img" data-icon="modern"></span><span class="icon-label">Modern look</span></button></li>
+    </ul>
+
+    <section class="window window-main" id="win-main" data-state="open" data-title="Let It Go.exe" data-icon-name="flame" aria-label="Let It Go.exe">
+      <div class="title-bar">
+        <span class="title-icon" data-icon="flame"></span>
+        <span class="title-text">Let It Go.exe</span>
+        <div class="title-controls">
+          <button type="button" data-win="minimize" aria-label="Minimize"><span data-icon="gMin"></span></button>
+          <button type="button" data-win="maximize" aria-label="Maximize"><span data-icon="gMax"></span></button>
+          <button type="button" data-win="close" aria-label="Close"><span data-icon="gClose"></span></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <label class="prompt" for="note">What's weighing on you? Write it down, then burn it.</label>
+        <div class="paper" id="paper">
+          <textarea id="note" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" writingsuggestions="false" placeholder="Type here..."></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-burn" id="burn-btn" disabled><span data-icon="flame"></span>Burn it</button>
+        </div>
+      </div>
+      <div class="status-bar">
+        <p class="status-field status-left"><span id="status-text">Stays on this device. Not saved. Not sent.</span><span class="progress" id="progress" hidden></span></p>
+        <p class="status-field status-right"><button type="button" class="link" data-open="talk">Need to talk to someone?</button></p>
+      </div>
+    </section>
+
+    <section class="window window-readme" id="win-readme" data-state="closed" data-title="ReadMe.txt" data-icon-name="txt" aria-label="ReadMe.txt">
+      <div class="title-bar">
+        <span class="title-icon" data-icon="txt"></span>
+        <span class="title-text">ReadMe.txt</span>
+        <div class="title-controls">
+          <button type="button" data-win="minimize" aria-label="Minimize"><span data-icon="gMin"></span></button>
+          <button type="button" data-win="maximize" aria-label="Maximize"><span data-icon="gMax"></span></button>
+          <button type="button" data-win="close" aria-label="Close"><span data-icon="gClose"></span></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="notepad" id="retro-about-slot" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section class="window window-credits" id="win-credits" data-state="closed" data-title="About.txt" data-icon-name="txt" aria-label="About.txt">
+      <div class="title-bar">
+        <span class="title-icon" data-icon="txt"></span>
+        <span class="title-text">About.txt</span>
+        <div class="title-controls">
+          <button type="button" data-win="minimize" aria-label="Minimize"><span data-icon="gMin"></span></button>
+          <button type="button" data-win="maximize" aria-label="Maximize"><span data-icon="gMax"></span></button>
+          <button type="button" data-win="close" aria-label="Close"><span data-icon="gClose"></span></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="notepad credits" tabindex="0">
+          <p><b>LET IT GO</b></p>
+          <p>Write it down. Burn it. Nothing is saved.</p>
+          <p>Made by <a href="https://github.com/elokwentnie" target="_blank" rel="noopener noreferrer">elokwentnie</a>.</p>
+          <p>Free and open source (MIT license). Read the code, check the privacy promise for yourself, or suggest a change:<br>
+          <a href="https://github.com/elokwentnie/let-it-go" target="_blank" rel="noopener noreferrer">github.com/elokwentnie/let-it-go</a></p>
+          <p>No ads. No accounts. No tracking.</p>
+          <p>Version 1.0, 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window window-talk" id="win-talk" data-state="closed" data-title="Need to talk?" data-icon-name="talk" aria-label="Need to talk?">
+      <div class="title-bar">
+        <span class="title-icon" data-icon="talk"></span>
+        <span class="title-text">Need to talk?</span>
+        <div class="title-controls">
+          <button type="button" data-win="close" aria-label="Close"><span data-icon="gClose"></span></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="dialog-body">
+          <span class="big-icon" data-icon="talk"></span>
+          <div class="dialog-text">
+            <p><b>Need to talk to someone?</b></p>
+            <p>If what you're carrying feels too heavy, you don't have to hold it alone.</p>
+            <p>Find a free, confidential helpline in your country:</p>
+            <p><a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a></p>
+            <p class="small">If you're in immediate danger, call your local emergency number.</p>
+          </div>
+        </div>
+        <div class="dialog-buttons"><button type="button" class="btn" data-win="close">Close</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="start-banner" aria-hidden="true">Let It Go <span>2003</span></div>
+    <ul class="start-items">
+      <li><button type="button" data-open="main"><span data-icon="flame"></span>Let It Go.exe</button></li>
+      <li><button type="button" data-open="readme"><span data-icon="txt"></span>ReadMe.txt: Is this private?</button></li>
+      <li><button type="button" data-open="credits"><span data-icon="txt"></span>About Let It Go</button></li>
+      <li><button type="button" data-open="talk"><span data-icon="talk"></span>Need to talk to someone?</button></li>
+      <li><button type="button" data-action="bin"><span data-icon="bin"></span>Ash Bin</button></li>
+      <li class="sep" role="separator"></li>
+      <li><button type="button" data-action="sound"><span id="start-sound-icon" data-icon="speakerOff"></span><span id="start-sound-label">Sound: Off</span></button></li>
+      <li><button type="button" data-action="modern"><span data-icon="modern"></span>Switch to the modern look</button></li>
+      <li id="start-install-item" hidden><button type="button" data-action="install"><span data-icon="install"></span>Install Let It Go</button></li>
+    </ul>
+  </div>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button type="button" class="btn start-btn" id="start-btn" aria-expanded="false" aria-controls="start-menu"><span data-icon="flame"></span>Start</button>
+    <div class="task-buttons" id="task-buttons"></div>
+    <div class="tray">
+      <div class="era-toggle" role="group" aria-label="Design">
+        <button type="button" aria-pressed="true">2003</button>
+        <button type="button" aria-pressed="false" data-action="modern">now</button>
+      </div>
+      <button type="button" class="tray-btn" id="sound-btn" aria-pressed="false" aria-label="Sound"><span data-icon="speakerOff"></span></button>
+      <span class="clock" id="clock"></span>
+    </div>
+  </nav>
+
+  <dialog class="window dialog" id="dlg-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <div class="title-bar">
+      <span class="title-text" id="confirm-title">Burn note</span>
+      <div class="title-controls"><button type="button" data-dlg="no" aria-label="Close"><span data-icon="gClose"></span></button></div>
+    </div>
+    <div class="dialog-body">
+      <span class="big-icon" data-icon="warn"></span>
+      <div class="dialog-text" id="confirm-text"><p>Are you sure you want to burn this?</p><p>This action cannot be undone.</p></div>
+    </div>
+    <div class="dialog-buttons">
+      <button type="button" class="btn" data-dlg="yes" autofocus>Yes</button>
+      <button type="button" class="btn" data-dlg="no">No</button>
+    </div>
+  </dialog>
+
+  <dialog class="window dialog" id="dlg-gone" aria-labelledby="gone-title" aria-describedby="gone-text">
+    <div class="title-bar">
+      <span class="title-text" id="gone-title">Let It Go.exe</span>
+      <div class="title-controls"><button type="button" data-dlg="ok" aria-label="Close"><span data-icon="gClose"></span></button></div>
+    </div>
+    <div class="dialog-body">
+      <span class="big-icon" data-icon="info"></span>
+      <div class="dialog-text" id="gone-text"><p class="gone-text">It's gone.</p></div>
+    </div>
+    <div class="dialog-buttons"><button type="button" class="btn" data-dlg="ok" autofocus>OK</button></div>
+  </dialog>
+
+  <dialog class="window dialog" id="dlg-msg" aria-labelledby="msg-title" aria-describedby="msg-body">
+    <div class="title-bar">
+      <span class="title-text" id="msg-title"></span>
+      <div class="title-controls"><button type="button" data-dlg="ok" aria-label="Close"><span data-icon="gClose"></span></button></div>
+    </div>
+    <div class="dialog-body">
+      <span class="big-icon" id="msg-icon"></span>
+      <div class="dialog-text" id="msg-body"><p id="msg-text"></p><p id="msg-sub"></p></div>
+    </div>
+    <div class="dialog-buttons" id="msg-buttons"><button type="button" class="btn" data-dlg="ok" autofocus>OK</button></div>
+  </dialog>
+</div>
+
+<!-- ===================== MODERN (now) ===================== -->
+<!-- MODERN-START: markup owned by the modern design -->
+<div id="modern" class="modern">
+  <header class="m-top">
+    <p class="m-wordmark">Let It Go</p>
+    <div class="m-controls">
+      <button type="button" class="m-icon-btn" id="m-sound" aria-pressed="false" aria-label="Sound"></button>
+      <div class="m-era" role="group" aria-label="Design">
+        <button type="button" data-era="retro" aria-pressed="false">2003</button>
+        <button type="button" aria-pressed="true">now</button>
+      </div>
+    </div>
+  </header>
+  <main class="m-stage">
+    <div class="m-intro">
+      <label for="m-note" class="m-title">What's weighing on you?</label>
+      <p class="m-sub">Write it down. Then let it burn.</p>
+    </div>
+    <div class="m-paper" id="m-paper" tabindex="-1">
+      <textarea id="m-note" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" writingsuggestions="false" aria-describedby="m-privacy" aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Start writing..."></textarea>
+      <p class="m-gone" id="m-gone" aria-live="polite"></p>
+    </div>
+    <div class="m-actions">
+      <button type="button" class="m-burn" id="m-burn" disabled>Burn it</button>
+      <p class="m-hint" id="m-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> also burns it</p>
+    </div>
+    <p class="m-privacy" id="m-privacy">This stays on your device. Nothing is saved or sent.</p>
+  </main>
+  <div class="m-about" id="modern-about-slot"></div>
+  <footer class="m-footer">
+    <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Need to talk to someone? Find a helpline near you &rarr;</a>
+    <span class="m-footer-links">
+      <button type="button" class="m-link" id="m-install" hidden>Install app</button>
+      <button type="button" class="m-link" data-era="retro">Back to 2003</button>
+      <a href="https://github.com/elokwentnie/let-it-go" target="_blank" rel="noopener noreferrer">View the code</a>
+    </span>
+    <p class="m-install-help" id="m-install-help" role="status" hidden></p>
+    <p class="m-credit">Made by <a href="https://github.com/elokwentnie" target="_blank" rel="noopener noreferrer">elokwentnie</a>. Free and open source.</p>
+  </footer>
+</div>
+<!-- MODERN-END -->
+
+<!-- ===================== SHARED CONTENT (moved into the active design) ===================== -->
+<article id="about" class="about">
+  <h1>Let It Go</h1>
+  <p class="about-lead">Write down what's weighing on you, then burn it. Nothing is saved. Nothing is sent. It's just gone.</p>
+
+  <h2>Why write it down and burn it?</h2>
+  <p>A worry that only lives in your head tends to go round and round. Putting it into words gives it edges, and it often feels a little smaller once it's outside of you.</p>
+  <p>Burning it is a small ritual for letting go. You don't have to solve it or send it to anyone. You just get to put it down.</p>
+
+  <h2>Questions</h2>
+  <h3>Where does my text go?</h3>
+  <p>Nowhere. It only exists on this page, on your device. When you burn it, it's erased. It is never saved and never sent. We never see it.</p>
+
+  <h3>How do I know?</h3>
+  <p>Turn off your Wi-Fi and try it. It still works, because your words never need to go anywhere.</p>
+  <p>This page also gives your browser strict rules: it can't send data with background requests or forms, and it can't load or contact anything on any other website. And the <a href="https://github.com/elokwentnie/let-it-go" target="_blank" rel="noopener noreferrer">code is open</a> for anyone to check.</p>
+
+  <h3>Do you track me?</h3>
+  <p>No cookies. No analytics. No tracking.</p>
+  <p>Like every website, the server that delivers this page sees that someone opened it. Your words are never part of that.</p>
+
+  <h3>Do you remember anything?</h3>
+  <p>Only one thing: whether you picked the 2003 look or the modern one, so it opens the same way next time. That setting stays on your device. Never your words.</p>
+
+  <h3>One honest note</h3>
+  <p>Some phone keyboards learn words as you type, and browser extensions you've installed can read any page you type into, including this one. That happens on your own device, and this page can't control it.</p>
+
+  <h3>Need to talk to someone?</h3>
+  <p>If what you're carrying feels too heavy, you don't have to hold it alone. <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Find a free, confidential helpline in your country.</a></p>
+</article>
+
+</body>
+</html>

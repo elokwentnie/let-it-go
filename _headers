@@ -1,0 +1,19 @@
+# Security headers for Cloudflare Pages. Nothing here adds scripts or tracking.
+# Content-Security-Policy is the same rule as the <meta> tag in index.html, plus
+# frame-ancestors 'none' (stops other sites showing this page inside a frame),
+# which only works as a real header.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# The offline helper (sw.js) has to download this site's own files to save them,
+# so it gets its own rule: it may only talk to this same site ('self'), nothing else.
+# Always re-checked, so updates reach visitors straight away.
+/sw.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; connect-src 'self'
+  Cache-Control: no-cache

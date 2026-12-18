@@ -1,0 +1,452 @@
+/* Retro (2003) design. Everything is scoped to .retro so it never touches the modern design.
+   Inspired by early-2000s desktops in general, not a copy of any real system. */
+
+html[data-era="retro"],
+html[data-era="retro"] body {
+  height: 100%;
+  overflow: hidden;
+  background: #008080;
+}
+
+.retro {
+  --face: #c0c0c0;
+  --light: #dfdfdf;
+  --shadow: #808080;
+  --dark: #0a0a0a;
+  --title-a: #000080;
+  --title-b: #1084d0;
+  --raised: inset -1px -1px var(--dark), inset 1px 1px #fff, inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+  --sunken: inset -1px -1px #fff, inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --field: inset -1px -1px #fff, inset 1px 1px var(--shadow);
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* Keep clear of notches and rounded corners (the taskbar handles the bottom). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: #008080;
+  color: #000;
+  font: 12px/1.35 Tahoma, Verdana, "Segoe UI", Geneva, sans-serif;
+  -webkit-font-smoothing: none;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.retro svg { display: block; }
+.retro button { touch-action: manipulation; }
+.retro a { color: #0000ee; }
+.retro a:visited { color: #551a8b; }
+.retro :focus { outline: none; }
+.retro :focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.retro a:focus-visible,
+.retro .link:focus-visible { outline-offset: 1px; }
+.retro .paper:focus-within { outline: 1px dotted #000; outline-offset: 2px; }
+
+/* Short fade-out when switching to the modern look. */
+.retro.is-leaving { opacity: 0; transition: opacity 0.22s ease; }
+
+/* ---------- Desktop and icons ---------- */
+
+.retro .desktop {
+  position: relative;
+  isolation: isolate; /* windows stack among themselves, always under the taskbar and Start menu */
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.retro .icons {
+  list-style: none;
+  margin: 0;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 12px;
+  height: 100%;
+  width: max-content;
+}
+
+.retro .icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 78px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: default;
+}
+.retro .icon-img svg { width: 32px; height: 32px; }
+.retro .icon-label { padding: 1px 3px; text-align: center; line-height: 1.2; }
+.retro .icon:focus-visible { outline: none; }
+.retro .icon:focus .icon-label { background: var(--title-a); outline: 1px dotted #fff; }
+.retro .icon:focus .icon-img { opacity: 0.75; }
+
+/* ---------- Windows ---------- */
+
+.retro .window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  background: var(--face);
+  box-shadow: var(--raised);
+  max-width: calc(100% - 16px);
+}
+.retro .window[data-state="closed"],
+.retro .window[data-state="min"] { display: none; }
+
+.retro .window-main { width: min(560px, calc(100% - 120px)); }
+.retro .window-readme { width: min(460px, calc(100% - 40px)); }
+.retro .window-credits { width: min(400px, calc(100% - 40px)); }
+.retro .credits p { margin: 0 0 0.8em; }
+.retro .window-talk { width: min(360px, calc(100% - 40px)); }
+
+.retro .window.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+}
+
+.retro .title-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+  padding: 1px 2px 1px 3px;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: #fff;
+  font-weight: bold;
+  touch-action: none;
+}
+.retro .window.inactive .title-bar { background: linear-gradient(90deg, #808080, #b5b5b5); color: #dcdcdc; }
+.retro .title-icon svg { width: 16px; height: 16px; }
+.retro .title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.retro .title-controls { display: flex; gap: 2px; }
+.retro .title-controls button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised);
+}
+.retro .title-controls button:active { box-shadow: var(--sunken); }
+.retro .title-controls [data-win="maximize"] { margin-right: 2px; }
+
+.retro .window-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 8px 8px;
+}
+
+.retro .prompt { font-size: 12px; }
+
+.retro .paper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: min(220px, 30vh);
+  padding: 2px;
+  background: #fff;
+  box-shadow: var(--sunken);
+}
+.retro .paper textarea {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: #fff;
+  color: #000;
+  caret-color: #000;
+  font: 16px/22px "Lucida Console", "Courier New", Courier, monospace;
+  user-select: text;
+  -webkit-user-select: text;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.retro .paper textarea::placeholder { color: #808080; opacity: 1; }
+.retro .burn-canvas { image-rendering: pixelated; }
+
+.retro .actions { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* ---------- Buttons ---------- */
+
+.retro .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 75px;
+  min-height: 23px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: #000;
+  font: inherit;
+}
+.retro .btn svg { width: 16px; height: 16px; }
+.retro .btn:active:not(:disabled),
+.retro .btn.pressed,
+.retro .btn[aria-pressed="true"] { box-shadow: var(--sunken); }
+.retro .btn:active:not(:disabled) > * { transform: translate(1px, 1px); }
+.retro .btn:disabled { color: #808080; text-shadow: 1px 1px #fff; }
+.retro .btn:disabled svg { filter: grayscale(1); opacity: 0.5; }
+
+.retro .btn-burn { min-width: 112px; min-height: 30px; font-weight: bold; }
+
+.retro .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0000ee;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Status bar and progress ---------- */
+
+.retro .status-bar { display: flex; gap: 2px; margin-top: 2px; }
+.retro .status-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin: 0;
+  padding: 2px 5px;
+  box-shadow: var(--field);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.retro .status-left { flex: 1; min-width: 0; }
+.retro .status-right { flex: 0 0 auto; }
+
+.retro .progress {
+  display: flex;
+  gap: 2px;
+  width: 140px;
+  height: 16px;
+  padding: 2px;
+  box-shadow: var(--field);
+}
+.retro .progress > span { width: 8px; flex: none; background: var(--title-a); }
+
+/* ---------- Notepad (ReadMe.txt) with the shared about/FAQ article ---------- */
+
+.retro .notepad {
+  flex: 1;
+  min-height: 0;
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  padding: 10px 12px;
+  background: #fff;
+  box-shadow: var(--sunken);
+  font: 14px/1.5 "Lucida Console", "Courier New", Courier, monospace;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.retro .about h1,
+.retro .about h2,
+.retro .about h3 { font-size: 14px; margin: 1.2em 0 0.3em; text-transform: uppercase; }
+.retro .about h1 { margin-top: 0; }
+.retro .about h1::before { content: "== "; }
+.retro .about h1::after { content: " =="; }
+.retro .about h2::before { content: "-- "; }
+.retro .about h2::after { content: " --"; }
+.retro .about h3::before { content: "> "; }
+.retro .about p { margin: 0 0 0.6em; }
+
+/* ---------- Dialogs ---------- */
+
+.retro dialog.window {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(380px, calc(100vw - 16px));
+  border: 0;
+  color: #000;
+}
+.retro dialog.window:not([open]) { display: none; }
+.retro dialog::backdrop { background: transparent; }
+
+.retro .dialog-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 14px 10px;
+}
+.retro .window-talk .dialog-body { padding: 6px 4px 4px; }
+.retro .big-icon svg { width: 32px; height: 32px; }
+.retro .dialog-text p { margin: 0 0 6px; }
+.retro .dialog-text .small { font-size: 11px; color: #333; }
+.retro .gone-text { font-size: 14px; font-weight: bold; }
+.retro .dialog-buttons { display: flex; justify-content: center; gap: 8px; padding: 6px 0 10px; }
+
+/* ---------- Start menu ---------- */
+
+.retro .start-menu {
+  position: fixed;
+  left: 2px;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  z-index: 1001;
+  display: flex;
+  min-width: 250px;
+  padding: 3px;
+  background: var(--face);
+  box-shadow: var(--raised);
+}
+.retro .start-banner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 26px;
+  padding: 8px 3px;
+  background: linear-gradient(0deg, var(--title-a), var(--title-b));
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.retro .start-banner span { color: #ffd84a; }
+.retro .start-items { flex: 1; list-style: none; margin: 0; padding: 0; }
+.retro .start-items button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 18px 4px 8px;
+  border: 0;
+  background: none;
+  color: #000;
+  font: inherit;
+  text-align: left;
+}
+.retro .start-items button svg { width: 24px; height: 24px; }
+.retro .start-items button:hover,
+.retro .start-items button:focus { background: var(--title-a); color: #fff; outline: none; }
+.retro .sep { height: 2px; margin: 3px 2px; box-shadow: inset 0 1px var(--shadow), inset 0 -1px #fff; }
+
+/* ---------- Taskbar ---------- */
+
+.retro .taskbar {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 3px 3px calc(3px + env(safe-area-inset-bottom));
+  background: var(--face);
+  box-shadow: inset 0 1px var(--light), inset 0 2px #fff;
+}
+.retro .start-btn { min-width: 0; padding: 0 8px 0 5px; font-weight: bold; gap: 4px; }
+.retro .task-buttons { flex: 1; display: flex; gap: 3px; min-width: 0; overflow: hidden; }
+.retro .task-btn { flex: 0 1 170px; min-width: 0; justify-content: flex-start; padding: 0 6px; }
+.retro .task-btn[aria-pressed="true"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+  font-weight: bold;
+}
+.retro .task-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.retro .tray {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 6px 0 4px;
+  box-shadow: var(--field);
+}
+.retro .era-toggle { display: flex; }
+.retro .era-toggle button {
+  height: 18px;
+  padding: 0 6px;
+  border: 0;
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: #000;
+  font: inherit;
+  font-size: 11px;
+}
+.retro .era-toggle button[aria-pressed="true"] {
+  box-shadow: var(--sunken);
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+  font-weight: bold;
+}
+.retro .tray-btn { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: none; }
+.retro .clock { min-width: 48px; text-align: right; white-space: nowrap; }
+
+/* ---------- Touch screens (tablets too): bigger things to tap ---------- */
+
+@media (pointer: coarse) {
+  .retro .title-controls { gap: 4px; }
+  .retro .title-controls button { width: 26px; height: 24px; }
+  .retro .title-bar { min-height: 28px; }
+  .retro .btn { min-height: 32px; }
+  .retro .btn-burn { min-height: 40px; }
+  .retro .start-items button { min-height: 44px; }
+}
+
+/* ---------- Phones (and short screens, like a phone held sideways): windows fill the screen ---------- */
+
+@media (max-width: 640px), (max-height: 500px) {
+  .retro .icons { display: none; }
+  .retro .window:not(dialog) {
+    left: 6px !important;
+    top: 6px !important;
+    right: 6px;
+    bottom: 6px;
+    width: auto !important;
+    height: auto !important;
+    max-width: none;
+  }
+  .retro .title-bar { min-height: 26px; }
+  .retro .title-controls button { width: 24px; height: 22px; }
+  .retro .title-controls [data-win="maximize"] { display: none; }
+  .retro .paper { min-height: 0; }
+  .retro .btn-burn { min-height: 40px; min-width: 130px; font-size: 14px; }
+  .retro .status-bar { flex-direction: column; }
+  .retro .status-field { white-space: normal; }
+  .retro .status-right { min-height: 30px; }
+  .retro .task-buttons { visibility: hidden; }
+  .retro .start-btn { min-height: 28px; }
+  .retro .era-toggle button { height: 24px; padding: 0 8px; }
+  .retro .tray-btn { width: 28px; height: 28px; }
+  .retro .notepad { max-height: none; }
+  .retro .start-menu { right: 2px; }
+}
+
+@media (max-width: 360px) {
+  .retro .clock { display: none; }
+}
