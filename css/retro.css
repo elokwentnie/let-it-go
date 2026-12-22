@@ -424,10 +424,77 @@ html[data-era="retro"] body {
   .retro .start-items button { min-height: 44px; }
 }
 
-/* ---------- Phones (and short screens, like a phone held sideways): windows fill the screen ---------- */
+/* ---------- Phones (and short screens, like a phone held sideways) ---------- */
+/* The same 2003 computer, sized for thumbs. Held upright, the main window leaves room for a row
+   of desktop icons. The other icons sit behind it and show when it's closed. */
+
+.retro .on-phone { display: none; }
 
 @media (max-width: 640px), (max-height: 500px) {
-  .retro .icons { display: none; }
+  .retro { --task-h: 52px; --icons-h: 184px; font-size: 14px; }
+  .retro .on-phone { display: revert; }
+  .retro .on-computer { display: none; }
+
+  .retro .icons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 96px));
+    grid-auto-rows: 84px;
+    align-content: end;
+    justify-content: center;
+    gap: 4px 0;
+    width: 100%;
+    padding: 6px;
+  }
+  .retro .icon { width: 100%; }
+
+  /* The wallpaper: seen when the window is closed. The flame opens it again. */
+  .retro .wallpaper {
+    position: absolute;
+    inset: 0 0 var(--icons-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px;
+    overflow: hidden;
+  }
+  .retro .wall-open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+  }
+  .retro .wall-open:focus-visible { outline-color: #fff; outline-offset: 0; }
+  .retro .wall-flame svg { width: 128px; height: 128px; }
+  .retro .wall-title { font-size: 34px; line-height: 1.2; font-weight: bold; text-shadow: 2px 2px #004c4c; }
+  .retro .sticky {
+    width: 294px;
+    max-width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #000;
+    background: #ffffcc;
+    box-shadow: 4px 4px rgba(0, 0, 0, 0.35);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .retro .sticky p { margin: 0; }
+  .retro .sticky ol { margin: 6px 0 10px; padding-left: 24px; }
+  .retro .icon-img svg { width: 40px; height: 40px; }
+  .retro .icon-label { font-size: 12px; }
+  .retro .i-main { order: 1; }
+  .retro .i-bin { order: 2; }
+  .retro .i-modern { order: 3; }
+  .retro .i-readme { order: 4; grid-column: 1; }
+  .retro .i-talk { order: 5; }
+  .retro .i-credits { order: 6; }
+  .retro .i-install { order: 7; }
+
   .retro .window:not(dialog) {
     left: 6px !important;
     top: 6px !important;
@@ -437,22 +504,95 @@ html[data-era="retro"] body {
     height: auto !important;
     max-width: none;
   }
-  .retro .title-bar { min-height: 26px; }
-  .retro .title-controls button { width: 24px; height: 22px; }
+  .retro .window-credits:not(dialog),
+  .retro .window-talk:not(dialog) { bottom: auto; max-height: calc(100% - 12px); }
+
+  .retro .title-bar { min-height: 36px; padding-left: 6px; font-size: 15px; }
+  .retro .title-icon svg { width: 20px; height: 20px; }
+  .retro .title-controls button { position: relative; width: 36px; height: 30px; }
+  .retro .title-controls button::after { content: ""; position: absolute; inset: -7px; } /* easier to hit */
+  .retro .title-controls [data-win="minimize"],
   .retro .title-controls [data-win="maximize"] { display: none; }
+
+  .retro .prompt { font-size: 14px; }
   .retro .paper { min-height: 0; }
-  .retro .btn-burn { min-height: 40px; min-width: 130px; font-size: 14px; }
-  .retro .status-bar { flex-direction: column; }
-  .retro .status-field { white-space: normal; }
-  .retro .status-right { min-height: 30px; }
-  .retro .task-buttons { visibility: hidden; }
-  .retro .start-btn { min-height: 28px; }
-  .retro .era-toggle button { height: 24px; padding: 0 8px; }
-  .retro .tray-btn { width: 28px; height: 28px; }
+  .retro .btn-addhome { display: none; }
+  .retro .btn-burn {
+    flex: 1;
+    min-height: 44px;
+    font-size: 18px;
+    gap: 8px;
+  }
+  .retro .btn-burn svg { width: 24px; height: 24px; }
+  .retro .btn-burn:not(:disabled) { outline: 1px solid #000; } /* the "main button" look of the time */
+  .retro .btn-burn:disabled { color: #5a5a5a; }
+  .retro .status-field { min-height: 26px; }
   .retro .notepad { max-height: none; }
-  .retro .start-menu { right: 2px; }
+  .retro .dialog-buttons .btn { min-width: 110px; min-height: 44px; font-size: 15px; }
+
+  .retro .taskbar { min-height: var(--task-h); }
+  .retro .task-buttons { visibility: hidden; }
+  .retro .start-btn { min-height: 44px; padding: 0 12px 0 8px; font-size: 15px; }
+  .retro .start-btn svg { width: 22px; height: 22px; }
+  .retro .start-menu { right: 2px; bottom: calc(var(--task-h) + 2px + env(safe-area-inset-bottom)); max-height: calc(100% - var(--task-h) - 8px); overflow: auto; }
+  .retro .tray { height: 44px; gap: 4px; padding: 0 8px 0 3px; }
+  .retro .era-toggle button { min-width: 46px; height: 38px; padding: 0 8px; font-size: 13px; }
+  .retro .tray-btn { width: 44px; height: 44px; }
+  .retro .tray-btn svg { width: 24px; height: 24px; }
+
+  /* Typing: the keyboard is open, so only the essentials stay. */
+  .retro.kb .wallpaper,
+  .retro.kb .icons,
+  .retro.kb .taskbar,
+  .retro.kb .prompt-sub { display: none; }
+  .retro.kb .window-main { bottom: 6px; }
+  .retro.kb-tight .window-main .title-bar,
+  .retro.kb-tight .prompt,
+  .retro.kb-tight .status-bar { display: none; }
+  /* Almost no room left (phone sideways): "Burn it" sits next to the words. */
+  .retro.kb-tight .window-main:not(dialog) { top: 2px !important; bottom: 2px; }
+  .retro.kb-tight .window-main .window-body { flex-direction: row; gap: 4px; padding: 2px; }
+  .retro.kb-tight .btn-burn { min-width: 130px; min-height: 0; }
+}
+
+/* Narrow screens: keep the whole privacy line readable ("Need to talk?" is an icon and in Start). */
+@media (max-width: 640px) {
+  .retro .status-right { display: none; }
+}
+
+/* Phones held upright. */
+@media (max-width: 640px) and (min-height: 501px) {
+  .retro .window-main:not(dialog) { bottom: 96px; } /* room for one row of icons */
+  .retro .prompt-main { display: block; font-size: 21px; line-height: 1.25; font-weight: bold; }
+  .retro .btn-burn { min-height: 54px; }
+  .retro.kb .window-main:not(dialog) { bottom: 6px; }
+  .retro.kb .btn-burn { min-height: 46px; }
+  .retro.kb .prompt-main { font-size: 17px; }
+}
+
+/* Shorter phones: a smaller wallpaper. */
+@media (max-width: 640px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {
+  .retro .wallpaper { gap: 8px; padding: 6px; }
+  .retro .wall-open { gap: 2px; padding: 2px 10px; }
+  .retro .wall-flame svg { width: 80px; height: 80px; }
+  .retro .wall-title { font-size: 26px; }
+  .retro .sticky { width: 270px; padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+}
+@media (orientation: portrait) and (max-height: 500px), (orientation: landscape) and (max-height: 310px) {
+  .retro .sticky { display: none; }
+}
+
+/* Phones held sideways: one row of icons, with the flame and the note side by side. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .retro { --icons-h: 96px; }
+  .retro .wallpaper { flex-direction: row; gap: 28px; }
+  .retro .icons { grid-template-columns: repeat(7, minmax(0, 96px)); }
+  .retro .i-readme { grid-column: auto; }
 }
 
 @media (max-width: 360px) {
   .retro .clock { display: none; }
+}
+@media (max-width: 360px), (orientation: landscape) and (max-width: 640px) {
+  .retro .icon-label { font-size: 11px; }
 }

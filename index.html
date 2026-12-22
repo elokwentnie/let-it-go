@@ -53,13 +53,22 @@
 <!-- ===================== RETRO (2003) ===================== -->
 <div id="retro" class="retro">
   <div class="desktop" id="desktop">
+    <div class="wallpaper on-phone">
+      <button class="wall-open" type="button" data-open="main" aria-label="Open Let It Go"><span class="wall-flame" data-icon="flame"></span><span class="wall-title">Let It Go</span></button>
+      <div class="sticky">
+        <p><b>How it works</b></p>
+        <ol><li>Tap the flame</li><li>Write what's weighing on you</li><li>Burn it</li></ol>
+        <p>Nothing is saved. Nothing is sent.</p>
+      </div>
+    </div>
     <ul class="icons" aria-label="Desktop">
-      <li><button class="icon" type="button" data-open="main"><span class="icon-img" data-icon="flame"></span><span class="icon-label">Let It Go.exe</span></button></li>
-      <li><button class="icon" type="button" data-action="bin"><span class="icon-img" data-icon="bin"></span><span class="icon-label">Ash Bin</span></button></li>
-      <li><button class="icon" type="button" data-open="readme"><span class="icon-img" data-icon="txt"></span><span class="icon-label">ReadMe.txt</span></button></li>
-      <li><button class="icon" type="button" data-open="credits"><span class="icon-img" data-icon="txt"></span><span class="icon-label">About.txt</span></button></li>
-      <li><button class="icon" type="button" data-open="talk"><span class="icon-img" data-icon="talk"></span><span class="icon-label">Need to talk?</span></button></li>
-      <li><button class="icon" type="button" data-action="modern"><span class="icon-img" data-icon="modern"></span><span class="icon-label">Modern look</span></button></li>
+      <li class="i-main"><button class="icon" type="button" data-open="main"><span class="icon-img" data-icon="flame"></span><span class="icon-label">Let It Go.exe</span></button></li>
+      <li class="i-bin"><button class="icon" type="button" data-action="bin"><span class="icon-img" data-icon="bin"></span><span class="icon-label">Ash Bin</span></button></li>
+      <li class="i-readme"><button class="icon" type="button" data-open="readme"><span class="icon-img" data-icon="txt"></span><span class="icon-label"><span class="on-computer">ReadMe.txt</span><span class="on-phone">Is this private?</span></span></button></li>
+      <li class="i-credits"><button class="icon" type="button" data-open="credits"><span class="icon-img" data-icon="txt"></span><span class="icon-label">About.txt</span></button></li>
+      <li class="i-talk"><button class="icon" type="button" data-open="talk"><span class="icon-img" data-icon="talk"></span><span class="icon-label">Need to talk?</span></button></li>
+      <li class="i-modern"><button class="icon" type="button" data-action="modern"><span class="icon-img" data-icon="modern"></span><span class="icon-label">Modern look</span></button></li>
+      <li class="i-install on-phone" id="icon-install" hidden><button class="icon" type="button" data-action="install"><span class="icon-img" data-icon="install"></span><span class="icon-label addhome-label">Add to Home Screen</span></button></li>
     </ul>
 
     <section class="window window-main" id="win-main" data-state="open" data-title="Let It Go.exe" data-icon-name="flame" aria-label="Let It Go.exe">
@@ -73,7 +82,7 @@
         </div>
       </div>
       <div class="window-body">
-        <label class="prompt" for="note">What's weighing on you? Write it down, then burn it.</label>
+        <label class="prompt" for="note"><span class="prompt-main">What's weighing on you?</span> <span class="prompt-sub">Write it down, then burn it.</span></label>
         <div class="paper" id="paper">
           <textarea id="note" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" writingsuggestions="false" placeholder="Type here..."></textarea>
         </div>

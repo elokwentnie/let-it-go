@@ -256,14 +256,16 @@ export function initRetro({ sound, about, switchTo }) {
   };
 
   /* ---------- Add to Home Screen (or install on computers) ---------- */
-  // A button next to "Burn it" on touch screens, and an item in the Start menu.
+  // A desktop icon on phones, a button next to "Burn it" on tablets, and an item in the Start menu.
   // One tap where the browser allows it; otherwise numbered steps in a dialog.
 
   const installItem = $('#start-install-item');
   const addHomeBtn = $('#retro-add-home');
+  const addHomeIcon = $('#icon-install');
   onInstallChange(({ available, label }) => {
     installItem.hidden = !available;
     addHomeBtn.hidden = !available;
+    addHomeIcon.hidden = !available;
     for (const el of $$('.addhome-label', root)) el.textContent = label;
   });
 
@@ -376,6 +378,7 @@ export function initRetro({ sound, about, switchTo }) {
 
   function requestBurn() {
     if (burnBtn.disabled) return;
+    if (coarse.matches) note.blur(); // puts the on-screen keyboard away
     dlgConfirm.returnValue = '';
     showDialog(dlgConfirm, 'warn');
   }
@@ -440,6 +443,27 @@ export function initRetro({ sound, about, switchTo }) {
     updateBurnBtn();
     if (!coarse.matches) note.focus({ preventScroll: true });
   });
+
+  /* ---------- On-screen keyboard (phones) ---------- */
+  // The keyboard covers the bottom of the page. While it's open, shrink the design to the part
+  // you can still see, so your words and "Burn it" both stay visible.
+
+  const view = window.visualViewport;
+  function fitAboveKeyboard() {
+    const open = narrow.matches && coarse.matches && view.scale < 1.05
+      && paper.contains(document.activeElement)
+      && view.height < document.documentElement.clientHeight - 120;
+    root.classList.toggle('kb', open);
+    root.classList.toggle('kb-tight', open && view.height < 280);
+    root.style.top = open ? `${view.offsetTop}px` : '';
+    root.style.bottom = open ? 'auto' : '';
+    root.style.height = open ? `${view.height}px` : '';
+  }
+  if (view) {
+    view.addEventListener('resize', fitAboveKeyboard);
+    view.addEventListener('scroll', fitAboveKeyboard);
+    paper.addEventListener('focusin', fitAboveKeyboard);
+  }
 
   // Leaving the page forgets everything.
   addEventListener('pagehide', () => {
