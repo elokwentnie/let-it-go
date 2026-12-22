@@ -1,5 +1,6 @@
 // All sounds are generated in the browser with Web Audio: no audio files, nothing loaded.
 // Sound is OFF by default and is not remembered between visits.
+// iPhones mute these sounds in silent mode. That is on purpose: silent means silent.
 
 let ac = null;
 
@@ -9,9 +10,18 @@ function audio() {
     if (!AC) return null;
     ac = new AC();
   }
-  if (ac.state === 'suspended') ac.resume();
+  // Not only 'suspended': iPhones also use 'interrupted' (after a call, a lock, another app).
+  if (ac.state !== 'running') ac.resume().catch(() => {});
   return ac;
 }
+
+// After the page has been in the background, iPhones can leave the sound engine stuck and silent.
+// Throw it away when the page is hidden; the next sound starts a fresh one.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || !ac) return;
+  ac.close().catch(() => {});
+  ac = null;
+});
 
 function envelope(gain, t0, peak, attack, hold, release) {
   gain.gain.setValueAtTime(0.0001, t0);
@@ -62,7 +72,7 @@ export const sound = {
         const g = c.createGain();
         o.type = 'sine';
         o.frequency.value = f;
-        envelope(g, now + at, 0.05, 0.02, 0.05, 0.9);
+        envelope(g, now + at, 0.14, 0.02, 0.05, 0.9);
         o.connect(g).connect(c.destination);
         o.start(now + at);
         o.stop(now + at + 1.1);
@@ -78,7 +88,7 @@ export const sound = {
       const g = c.createGain();
       o.type = 'square';
       o.frequency.value = f;
-      envelope(g, now + at, 0.045, 0.005, len - 0.03, 0.02);
+      envelope(g, now + at, 0.08, 0.005, len - 0.03, 0.02);
       o.connect(g).connect(c.destination);
       o.start(now + at);
       o.stop(now + at + len + 0.03);
@@ -108,7 +118,7 @@ export const sound = {
         d[i] = Math.round(v * 12) / 12;
       }
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.3, now + 0.4);
+      g.gain.linearRampToValueAtTime(0.65, now + 0.4);
       src.connect(g).connect(c.destination);
     } else {
       fillCrackle(d, sr, { popsPerSecond: 28, rumble: 4, popMin: 40, popMax: 400 });
@@ -116,7 +126,7 @@ export const sound = {
       lp.type = 'lowpass';
       lp.frequency.value = 2400;
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.22, now + 0.8);
+      g.gain.linearRampToValueAtTime(0.6, now + 0.8);
       src.connect(lp).connect(g).connect(c.destination);
     }
     src.start(now);

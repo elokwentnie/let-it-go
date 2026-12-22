@@ -162,6 +162,7 @@ export function initModern({ sound, about, switchTo }) {
     sound.toggle();
     if (!sound.enabled) { crackle?.stop(0.2); crackle = null; }
     syncSound();
+    sound.beep('soft'); // a short chime, so people hear straight away that sound is on
   });
 
   // ---------- Switching to the 2003 design ----------
