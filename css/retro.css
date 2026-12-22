@@ -90,6 +90,38 @@ html[data-era="retro"] body {
 .retro .icon:focus .icon-label { background: var(--title-a); outline: 1px dotted #fff; }
 .retro .icon:focus .icon-img { opacity: 0.75; }
 
+/* ---------- Wallpaper: seen when the window is closed. The flame opens it again. ---------- */
+
+.retro .wallpaper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px;
+  overflow: hidden;
+  pointer-events: none; /* only its buttons can be clicked, never the empty space over the icons */
+}
+.retro .wallpaper button { pointer-events: auto; }
+.retro .wall-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+}
+.retro .wall-open:focus-visible { outline-color: #fff; outline-offset: 0; }
+.retro .wall-flame svg { width: 128px; height: 128px; }
+.retro .wall-title { font-size: 34px; line-height: 1.2; font-weight: bold; text-shadow: 2px 2px #004c4c; }
+.retro .wall-line { margin: 0; color: #fff; font-size: 20px; text-align: center; }
+.retro .on-phone { display: none; }
+
 /* ---------- Windows ---------- */
 
 .retro .window {
@@ -413,6 +445,47 @@ html[data-era="retro"] body {
 .retro .tray-btn { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: none; }
 .retro .clock { min-width: 48px; text-align: right; white-space: nowrap; }
 
+/* ---------- Computers and tablets: one big window, easy to read ---------- */
+
+@media (min-width: 641px) and (min-height: 501px) {
+  .retro { font-size: 13px; }
+  .retro .icon { width: 90px; }
+  .retro .icon-img svg { width: 40px; height: 40px; }
+
+  .retro .window-main { width: min(980px, calc(100% - 220px)); height: min(640px, calc(100% - 40px)); }
+  .retro .title-bar { min-height: 28px; font-size: 14px; }
+  .retro .title-controls button { width: 22px; height: 20px; }
+  .retro .prompt-main { display: block; font-size: 32px; line-height: 1.25; font-weight: bold; }
+  .retro .prompt-sub { font-size: 17px; }
+  .retro .paper { min-height: 0; }
+  .retro .paper textarea { padding: 14px 18px; font-size: 21px; line-height: 30px; }
+  .retro .btn-burn { min-width: 260px; min-height: 56px; font-size: 21px; gap: 8px; }
+  .retro .btn-burn svg { width: 28px; height: 28px; }
+  .retro .btn-burn:not(:disabled),
+  .retro .wall-start { outline: 1px solid #000; } /* the "main button" look of the time */
+  .retro .btn-burn:disabled { color: #5a5a5a; }
+  .retro .window-main .status-field { min-height: 28px; font-size: 14px; }
+
+  .retro .wall-open { cursor: pointer; }
+  .retro .wall-flame svg { width: 192px; height: 192px; }
+  .retro .wall-title { font-size: 60px; text-shadow: 3px 3px #004c4c; }
+  .retro .wall-start { min-width: 230px; min-height: 54px; margin-top: 14px; font-size: 20px; font-weight: bold; }
+}
+
+/* Shorter or narrower computer windows: the same, a bit smaller. */
+@media (min-width: 641px) and (min-height: 501px) and (max-height: 640px),
+       (min-width: 641px) and (max-width: 860px) and (min-height: 501px) {
+  .retro .prompt-main { font-size: 24px; }
+  .retro .prompt-sub { font-size: 15px; }
+  .retro .paper textarea { padding: 10px 12px; font-size: 18px; line-height: 26px; }
+  .retro .btn-burn { min-width: 200px; min-height: 48px; font-size: 18px; }
+  .retro .window-main .status-field { font-size: 13px; }
+  .retro .wallpaper { gap: 10px; }
+  .retro .wall-flame svg { width: 128px; height: 128px; }
+  .retro .wall-title { font-size: 44px; }
+  .retro .wall-start { margin-top: 6px; }
+}
+
 /* ---------- Touch screens (tablets too): bigger things to tap ---------- */
 
 @media (pointer: coarse) {
@@ -420,15 +493,12 @@ html[data-era="retro"] body {
   .retro .title-controls button { width: 26px; height: 24px; }
   .retro .title-bar { min-height: 28px; }
   .retro .btn { min-height: 32px; }
-  .retro .btn-burn { min-height: 40px; }
   .retro .start-items button { min-height: 44px; }
 }
 
 /* ---------- Phones (and short screens, like a phone held sideways) ---------- */
 /* The same 2003 computer, sized for thumbs. Held upright, the main window leaves room for a row
    of desktop icons. The other icons sit behind it and show when it's closed. */
-
-.retro .on-phone { display: none; }
 
 @media (max-width: 640px), (max-height: 500px) {
   .retro { --task-h: 52px; --icons-h: 184px; font-size: 14px; }
@@ -447,32 +517,7 @@ html[data-era="retro"] body {
   }
   .retro .icon { width: 100%; }
 
-  /* The wallpaper: seen when the window is closed. The flame opens it again. */
-  .retro .wallpaper {
-    position: absolute;
-    inset: 0 0 var(--icons-h);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 10px;
-    overflow: hidden;
-  }
-  .retro .wall-open {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border: 0;
-    background: none;
-    color: #fff;
-    font: inherit;
-  }
-  .retro .wall-open:focus-visible { outline-color: #fff; outline-offset: 0; }
-  .retro .wall-flame svg { width: 128px; height: 128px; }
-  .retro .wall-title { font-size: 34px; line-height: 1.2; font-weight: bold; text-shadow: 2px 2px #004c4c; }
+  .retro .wallpaper { bottom: var(--icons-h); } /* stay above the icons */
   .retro .sticky {
     width: 294px;
     max-width: 100%;
