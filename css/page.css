@@ -1,0 +1,21 @@
+/* Plain text pages (the privacy policy). Same colours as the modern design. */
+
+:root { color-scheme: light dark; --bg: #f6f1e9; --ink: #2a2420; --muted: #675d54; --link: #a6431b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12100e; --ink: #ede6dd; --muted: #a69c91; --link: #f0965a; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 1.5rem 0 0.5rem; }
+h2 { font-size: 1.2rem; line-height: 1.3; margin: 2rem 0 0.25rem; }
+p { margin: 0.5rem 0; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.lead { font-size: 1.25rem; margin-top: 1.5rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }

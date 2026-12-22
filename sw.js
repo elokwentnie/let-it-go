@@ -19,15 +19,17 @@
 // Cache Storage, under the name below.
 
 // Change the version number when the list of files below changes, so old copies get cleared.
-const CACHE = 'letitgo-v3';
+const CACHE = 'letitgo-v4';
 
 // The site's own files, saved on first visit so the site works offline.
 const PRECACHE = [
   '/',
   '/index.html',
+  '/privacy',
   '/css/base.css',
   '/css/retro.css',
   '/css/modern.css',
+  '/css/page.css',
   '/js/era-init.js',
   '/js/era.js',
   '/js/main.js',
@@ -111,13 +113,13 @@ const NETWORK_TIMEOUT_MS = 4000;
 async function networkFirst(event, request) {
   const cache = await caches.open(CACHE);
   const path = new URL(request.url).pathname;
-  // Pages are saved under "/", files under their own path.
-  const key = request.mode === 'navigate' ? '/' : path;
+  // The main page is saved under "/", everything else under its own path.
+  const key = path === '/index.html' ? '/' : path;
 
   // 'no-cache': always check with the server for a newer version (cheap when nothing changed).
   const network = fetch(request, { cache: 'no-cache' }).then((response) => {
     // Got a good answer from this site: refresh the saved copy in the background.
-    if (response.ok && response.type === 'basic' && (request.mode === 'navigate' || SAVEABLE.has(path))) {
+    if (response.ok && response.type === 'basic' && SAVEABLE.has(key)) {
       const copy = response.clone();
       event.waitUntil(cleanCopy(copy).then((clean) => cache.put(key, clean)).catch(() => {}));
     }

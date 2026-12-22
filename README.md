@@ -45,11 +45,13 @@ Works in current browsers. The oldest it supports: Safari / iOS 15.4, Chrome / E
 
 ```
 index.html              The page. Both designs live here; only one is shown at a time.
+privacy.html            The privacy policy.
 404.html                Shown for addresses that don't exist.
 css/
   base.css              Shared basics for both designs.
   retro.css             The 2003 look.
   modern.css            The modern look.
+  page.css              Plain text pages (the privacy policy).
 js/
   era-init.js           Runs first: picks the remembered design before the page is drawn.
   era.js                Reads and saves the design choice (the only thing ever stored).
